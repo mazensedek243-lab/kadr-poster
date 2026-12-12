@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KADER POSTERS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5f5;color:#171717;font-family:Arial,sans-serif}
+header{background:#111;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:bold;letter-spacing:2px}
+.cart{background:#fff;color:#111;padding:10px 16px;border-radius:8px}
+.hero{text-align:center;padding:65px 15px;background:#222;color:white}
+.hero h1{font-size:38px;margin:0 0 12px}
+.hero p{color:#ddd}
+main{padding:30px 7%}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.product{background:white;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:18px;box-shadow:0 3px 12px #0001}
+.poster{height:230px;display:flex;align-items:center;justify-content:center;color:white;font-size:28px;font-weight:bold;background:linear-gradient(140deg,#111,#555)}
+.poster.two{background:linear-gradient(140deg,#5c2020,#c47c52)}
+.poster.three{background:linear-gradient(140deg,#102c38,#56818a)}
+.poster.four{background:linear-gradient(140deg,#252044,#987cb9)}
+.product h3{margin:15px 0 8px}
+.price{font-weight:bold;color:#555}
+button{background:#111;color:white;border:0;padding:11px 20px;border-radius:7px;cursor:pointer;margin-top:10px}
+button:hover{background:#444}
+footer{text-align:center;background:#111;color:white;padding:22px;margin-top:35px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">KADER POSTERS</div>
+<div class="cart">🛒 السلة: <span id="count">0</span></div>
+</header>
+
+<section class="hero">
+<h1>خلي الحيطة تحكي قصتك</h1>
+<p>بوسترات مميزة تضيف لمسة مختلفة لمكانك</p>
+</section>
+
+<main>
+<h2>🔥 أحدث المنتجات</h2>
+<div class="products">
+<div class="product">
+<div class="poster">KADER</div>
+<h3>Classic Poster</h3>
+<p class="price">150 جنيه</p>
+<button onclick="add()">أضف للسلة</button>
+</div>
+<div class="product">
+<div class="poster two">ART</div>
+<h3>Art Poster</h3>
+<p class="price">120 جنيه</p>
+<button onclick="add()">أضف للسلة</button>
+</div>
+<div class="product">
+<div class="poster three">DREAM</div>
+<h3>Dream Poster</h3>
+<p class="price">180 جنيه</p>
+<button onclick="add()">أضف للسلة</button>
+</div>
+<div class="product">
+<div class="poster four">VIBES</div>
+<h3>Vibes Poster</h3>
+<p class="price">140 جنيه</p>
+<button onclick="add()">أضف للسلة</button>
+</div>
+</div>
+</main>
+
+<footer>© 2026 KADER POSTERS - جميع الحقوق محفوظة</footer>
+
+<script>
+let count=0;
+function add(){
+count++;
+document.getElementById("count").textContent=count;
+}
+</script>
+</body>
+</html>
