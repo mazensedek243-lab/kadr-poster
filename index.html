@@ -2,64 +2,68 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KADR POSTER</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f7f6f3;color:#222}
+body{margin:0;background:#f6f5f2;color:#222;font-family:Arial}
+header{background:#111;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
 button{cursor:pointer;border:0;border-radius:8px;padding:12px}
-header{background:#171717;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
-.cartBtn{background:white;color:#111}
-.hero{text-align:center;padding:50px 20px;background:#e9e3d9}
-.hero h1{font-size:32px}
-.container{max-width:1100px;margin:auto;padding:25px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.hero{text-align:center;padding:45px 15px;background:#e9e3d9}
+.container{max-width:1100px;margin:auto;padding:20px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .card{background:white;padding:15px;border-radius:12px;box-shadow:0 3px 12px #0001}
 .card img{width:100%;height:230px;object-fit:cover;border-radius:8px}
-select,input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
-.primary{background:#171717;color:white;width:100%;margin-top:8px}
-#cartPanel,#languagePanel{display:none;position:fixed;inset:0;background:#0009;z-index:20}
-.cartBox{background:white;width:95%;max-width:550px;height:100%;margin-left:auto;padding:22px;overflow:auto}
-.cartHead{display:flex;justify-content:space-between;align-items:center}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
+.primary{background:#111;color:white;width:100%}
+#cartPanel,#wheelPanel{display:none;position:fixed;inset:0;background:#000b;z-index:20;overflow:auto}
+.box{background:white;max-width:520px;margin:30px auto;padding:22px;border-radius:15px}
 .cartItem{border-bottom:1px solid #ddd;padding:15px 0}
-.total{font-size:22px;font-weight:bold;margin:20px 0}
-.checkout{background:#128c7e;color:white;width:100%;font-size:17px}
-.langBox{background:white;max-width:400px;margin:20vh auto;padding:30px;border-radius:15px;text-align:center}
-.langBtn{width:100%;margin:10px 0;background:#171717;color:white;font-size:18px}
-footer{text-align:center;background:#171717;color:white;padding:25px;margin-top:40px}
+.total{font-size:21px;font-weight:bold;margin:15px 0}
+.checkout{background:#128c7e;color:white;width:100%}
+.wheelWrap{position:relative;width:290px;height:290px;margin:25px auto}
+.wheel{
+width:100%;height:100%;border-radius:50%;
+border:7px solid #222;
+background:conic-gradient(
+#f6c445 0deg 72deg,
+#e94d4d 72deg 144deg,
+#49a5db 144deg 216deg,
+#7acb70 216deg 288deg,
+#b17ce3 288deg 360deg
+);
+transition:transform 5s cubic-bezier(.12,.7,.12,1);
+position:relative;
+}
+.wheelLabel{
+position:absolute;left:50%;top:50%;
+width:75px;text-align:center;font-weight:bold;color:#111;
+transform-origin:center;
+}
+.pointer{
+position:absolute;top:-13px;left:calc(50% - 16px);
+border-left:16px solid transparent;border-right:16px solid transparent;
+border-top:28px solid #111;z-index:2
+}
+.spinBtn{background:#111;color:white;width:100%;font-size:18px}
+.result{text-align:center;font-weight:bold;font-size:20px;margin:15px}
+footer{text-align:center;background:#111;color:white;padding:25px}
 </style>
 </head>
-
 <body>
 
-<div id="languagePanel">
-<div class="langBox">
-<h2>Choose Your Language</h2>
-<p>اختر اللغة</p>
-<button class="langBtn" onclick="setLanguage('ar')">🇪🇬 العربية</button>
-<button class="langBtn" onclick="setLanguage('en')">🇬🇧 English</button>
-</div>
-</div>
-
 <header>
-<div class="logo">KADR POSTER</div>
+<strong style="font-size:23px">KADR POSTER</strong>
 <div>
-<button onclick="showLanguages()">🌐</button>
-<button class="cartBtn" onclick="openCart()">
-🛒 <span data-ar="السلة" data-en="Cart">السلة</span>
-(<span id="cartCount">0</span>)
-</button>
+<button onclick="showLang()">🌐</button>
+<button onclick="openCart()">🛒 <span id="count">0</span></button>
 </div>
 </header>
 
 <section class="hero">
 <h1 data-ar="خلي لحظاتك ذكرى" data-en="Make Your Moments Memories">خلي لحظاتك ذكرى</h1>
-<p data-ar="بوسترات مميزة تضيف لمسة جميلة لكل مكان"
-data-en="Beautiful posters for your special moments">
-بوسترات مميزة تضيف لمسة جميلة لكل مكان
-</p>
+<p data-ar="بوسترات مميزة لمساحتك" data-en="Unique posters for your space">بوسترات مميزة لمساحتك</p>
 <button onclick="document.getElementById('products').scrollIntoView()"
 data-ar="تسوق الآن" data-en="Shop Now">تسوق الآن</button>
 </section>
@@ -69,310 +73,164 @@ data-ar="تسوق الآن" data-en="Shop Now">تسوق الآن</button>
 <div class="products" id="products"></div>
 </div>
 
+<!-- Wheel -->
+<div id="wheelPanel">
+<div class="box" style="text-align:center">
+<button onclick="closeWheel()" style="float:left">✕</button>
+<h2>KADR POSTER</h2>
+<h3 data-ar="🎁 جرب حظك واكسب خصم!" data-en="🎁 Spin & Win a Discount!">🎁 جرب حظك واكسب خصم!</h3>
+
+<div class="wheelWrap">
+<div class="pointer"></div>
+<div class="wheel" id="wheel">
+<span class="wheelLabel" style="transform:translate(-50%,-50%) rotate(36deg) translateY(-95px)">5%</span>
+<span class="wheelLabel" style="transform:translate(-50%,-50%) rotate(108deg) translateY(-95px)">10%</span>
+<span class="wheelLabel" style="transform:translate(-50%,-50%) rotate(180deg) translateY(-95px)">15%</span>
+<span class="wheelLabel" style="transform:translate(-50%,-50%) rotate(252deg) translateY(-95px)">20%</span>
+<span class="wheelLabel" style="transform:translate(-50%,-50%) rotate(324deg) translateY(-95px);font-size:12px">حظ أوفر</span>
+</div>
+</div>
+
+<button class="spinBtn" id="spinBtn" onclick="spinWheel()">لف العجلة</button>
+<div class="result" id="wheelResult"></div>
+<button onclick="closeWheel()" data-ar="ابدأ التسوق" data-en="Start Shopping">ابدأ التسوق</button>
+</div>
+</div>
+
+<!-- Cart -->
 <div id="cartPanel">
-<div class="cartBox">
-
-<div class="cartHead">
+<div class="box">
+<button onclick="closeCart()">✕</button>
 <h2 data-ar="سلة مشترياتك" data-en="Your Cart">سلة مشترياتك</h2>
-<button onclick="closeCart()">✖</button>
-</div>
-
 <div id="cartItems"></div>
+<div class="total">Subtotal: <span id="subtotal">0</span> L.E.</div>
+<div id="discountLine"></div>
+<div class="total">Total: <span id="total">0</span> L.E.</div>
 
-<div class="total">
-<span data-ar="الإجمالي:" data-en="Total:">الإجمالي:</span>
-<span id="total">0</span> L.E.
-</div>
-
-<h3 data-ar="بيانات التوصيل" data-en="Delivery Details">بيانات التوصيل</h3>
-
-<input id="customerName" placeholder="الاسم بالكامل">
-<input id="customerPhone" placeholder="رقم الهاتف" type="tel">
-<textarea id="customerAddress" placeholder="العنوان بالتفصيل"></textarea>
-
-<button class="checkout" onclick="checkout()"
-data-ar="تأكيد الطلب عبر واتساب" data-en="Place Order via WhatsApp">
-تأكيد الطلب عبر واتساب
-</button>
-
+<input id="customer" placeholder="Full Name">
+<input id="phone" placeholder="Phone Number">
+<textarea id="address" placeholder="Delivery Address"></textarea>
+<button class="checkout" onclick="checkout()">Order via WhatsApp</button>
 </div>
 </div>
 
-<footer>
-<strong>KADR POSTER</strong>
-<p>© 2026 All Rights Reserved</p>
-</footer>
+<footer>KADR POSTER © 2026</footer>
 
 <script>
-
-let lang='ar';
-let cart=[];
+let lang='ar',cart=[],discount=0,spun=false;
 
 const products=[
-
-{
-id:1,
-name:{ar:'بوستر الذكريات',en:'Memory Poster'},
-image:'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=700',
-prices:{"20x30":150,"30x40":220}
-},
-
-{
-id:2,
-name:{ar:'بوستر فني',en:'Art Poster'},
-image:'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=700',
-prices:{"20x30":170,"30x40":250}
-},
-
-{
-id:3,
-name:{ar:'بوستر مودرن',en:'Modern Poster'},
-image:'https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=700',
-prices:{"20x30":180,"30x40":270}
-}
-
+{id:1,name:{ar:'بوستر الذكريات',en:'Memory Poster'},img:'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=700',prices:{'20x30':150,'30x40':220}},
+{id:2,name:{ar:'بوستر فني',en:'Art Poster'},img:'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=700',prices:{'20x30':170,'30x40':250}},
+{id:3,name:{ar:'بوستر مودرن',en:'Modern Poster'},img:'https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=700',prices:{'20x30':180,'30x40':270}}
 ];
 
-const tr={
-
-ar:{
-name:'الاسم بالكامل',
-phone:'رقم الهاتف',
-address:'العنوان بالتفصيل',
-empty:'السلة فارغة',
-size:'المقاس',
-price:'السعر',
-remove:'حذف',
-add:'أضف للسلة',
-added:'تمت إضافة المنتج للسلة ❤️',
-complete:'من فضلك أكمل بيانات التوصيل',
-order:'طلب جديد من KADR POSTER'
-},
-
-en:{
-name:'Full Name',
-phone:'Phone Number',
-address:'Full Delivery Address',
-empty:'Your cart is empty',
-size:'Size',
-price:'Price',
-remove:'Remove',
-add:'Add to Cart',
-added:'Product added to cart ❤️',
-complete:'Please complete your delivery details',
-order:'New Order - KADR POSTER'
-}
-
-};
-
-function setLanguage(language){
-
-lang=language;
-
-document.documentElement.lang=lang;
-document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-
-document.querySelectorAll('[data-ar]').forEach(el=>{
-el.textContent=el.dataset[lang];
-});
-
-document.getElementById('customerName').placeholder=tr[lang].name;
-document.getElementById('customerPhone').placeholder=tr[lang].phone;
-document.getElementById('customerAddress').placeholder=tr[lang].address;
-
-document.getElementById('languagePanel').style.display='none';
-
-renderProducts();
-renderCart();
-
-}
-
-function showLanguages(){
-document.getElementById('languagePanel').style.display='block';
-}
-
 function renderProducts(){
-
-document.getElementById('products').innerHTML=products.map(p=>`
-
+productsDiv.innerHTML=products.map(p=>`
 <div class="card">
-
-<img src="${p.image}" alt="${p.name[lang]}">
-
+<img src="${p.img}" alt="${p.name[lang]}">
 <h3>${p.name[lang]}</h3>
-
-<select id="size-${p.id}" onchange="updatePrice(${p.id})">
-
+<select id="s${p.id}" onchange="priceUpdate(${p.id})">
 <option value="20x30">20 × 30 cm</option>
-
 <option value="30x40">30 × 40 cm</option>
-
 </select>
-
-<p>
-${tr[lang].price}:
-<span id="price-${p.id}">${p.prices['20x30']}</span> L.E.
-</p>
-
-<button class="primary" onclick="addToCart(${p.id})">
-${tr[lang].add}
-</button>
-
-</div>
-
-`).join('');
-
+<p><span id="p${p.id}">${p.prices['20x30']}</span> L.E.</p>
+<button class="primary" onclick="add(${p.id})">${lang==='ar'?'أضف للسلة':'Add to Cart'}</button>
+</div>`).join('');
 }
+const productsDiv=document.getElementById('products');
 
-function updatePrice(id){
-
+function priceUpdate(id){
 let p=products.find(x=>x.id===id);
-let size=document.getElementById('size-'+id).value;
-
-document.getElementById('price-'+id).textContent=p.prices[size];
-
+document.getElementById('p'+id).textContent=p.prices[document.getElementById('s'+id).value];
 }
-
-function addToCart(id){
-
-let p=products.find(x=>x.id===id);
-let size=document.getElementById('size-'+id).value;
-
-let found=cart.find(x=>x.id===id&&x.size===size);
-
-if(found){
-found.quantity++;
-}else{
-cart.push({
-id,
-name:p.name,
-size,
-price:p.prices[size],
-quantity:1
-});
-}
-
+function add(id){
+let p=products.find(x=>x.id===id),s=document.getElementById('s'+id).value;
+let item=cart.find(x=>x.id===id&&x.size===s);
+if(item)item.qty++;
+else cart.push({id,size:s,name:p.name,price:p.prices[s],qty:1});
 renderCart();
-alert(tr[lang].added);
-
+alert(lang==='ar'?'تمت الإضافة للسلة':'Added to cart');
 }
-
-function openCart(){
-document.getElementById('cartPanel').style.display='block';
-renderCart();
-}
-
-function closeCart(){
-document.getElementById('cartPanel').style.display='none';
-}
-
-function changeQty(i,n){
-
-cart[i].quantity+=n;
-
-if(cart[i].quantity<=0){
-cart.splice(i,1);
-}
-
-renderCart();
-
-}
-
-function removeItem(i){
-cart.splice(i,1);
-renderCart();
-}
-
+function openCart(){cartPanel.style.display='block';renderCart()}
+function closeCart(){cartPanel.style.display='none'}
 function renderCart(){
-
-let box=document.getElementById('cartItems');
-
-if(!cart.length){
-
-box.innerHTML='<p>'+tr[lang].empty+'</p>';
-
-}else{
-
-box.innerHTML=cart.map((item,i)=>`
-
+cartItems.innerHTML=cart.length?cart.map((x,i)=>`
 <div class="cartItem">
+<h3>${x.name[lang]}</h3>
+<p>${x.size} cm — ${x.price} L.E.</p>
+<button onclick="qty(${i},-1)">−</button> ${x.qty}
+<button onclick="qty(${i},1)">+</button>
+<button onclick="del(${i})">🗑</button>
+<p>${x.price*x.qty} L.E.</p>
+</div>`).join(''):'Your cart is empty';
 
-<h3>${item.name[lang]}</h3>
+let sub=cart.reduce((a,x)=>a+x.price*x.qty,0);
+let disc=Math.round(sub*discount/100);
+subtotal.textContent=sub;
+total.textContent=sub-disc;
+count.textContent=cart.reduce((a,x)=>a+x.qty,0);
+discountLine.textContent=discount?`Discount ${discount}%: -${disc} L.E.`:'';
+}
+function qty(i,n){cart[i].qty+=n;if(cart[i].qty<=0)cart.splice(i,1);renderCart()}
+function del(i){cart.splice(i,1);renderCart()}
 
-<p>${tr[lang].size}: ${item.size.replace('x',' × ')} cm</p>
+function spinWheel(){
+if(spun)return;
+spun=true;
+localStorage.setItem('kadrWheelPlayed','yes');
+spinBtn.disabled=true;
 
-<p>${item.price} L.E.</p>
+let prizes=[5,10,15,20,0];
+let index=Math.floor(Math.random()*prizes.length);
+let prize=prizes[index];
 
-<button onclick="changeQty(${i},-1)">−</button>
+let wheel=document.getElementById('wheel');
+let angle=360*5+(360-(index*72+36));
+wheel.style.transform='rotate('+angle+'deg)';
 
-${item.quantity}
-
-<button onclick="changeQty(${i},1)">+</button>
-
-<p>${item.price*item.quantity} L.E.</p>
-
-<button onclick="removeItem(${i})">${tr[lang].remove}</button>
-
-</div>
-
-`).join('');
-
+setTimeout(()=>{
+discount=prize;
+wheelResult.textContent=prize?
+(lang==='ar'?'مبروك! كسبت خصم '+prize+'%':'Congratulations! You won '+prize+'% discount'):
+(lang==='ar'?'حظ أوفر المرة القادمة!':'Better luck next time!');
+renderCart();
+},5100);
 }
 
-let total=cart.reduce((s,x)=>s+x.price*x.quantity,0);
-let count=cart.reduce((s,x)=>s+x.quantity,0);
-
-document.getElementById('total').textContent=total;
-document.getElementById('cartCount').textContent=count;
-
-}
+function closeWheel(){wheelPanel.style.display='none'}
 
 function checkout(){
+if(!cart.length)return alert('Cart is empty');
+let n=customer.value.trim(),p=phone.value.trim(),a=address.value.trim();
+if(!n||!p||!a)return alert('Please fill all details');
 
-if(!cart.length){
-alert(tr[lang].empty);
-return;
+let sub=cart.reduce((s,x)=>s+x.price*x.qty,0);
+let totalPrice=Math.round(sub*(1-discount/100));
+let msg=`KADR POSTER Order\nName: ${n}\nPhone: ${p}\nAddress: ${a}\n`;
+cart.forEach(x=>msg+=`${x.name[lang]} ${x.size}cm x${x.qty} = ${x.price*x.qty} L.E.\n`);
+msg+=`Subtotal: ${sub} L.E.\nDiscount: ${discount}%\nTotal: ${totalPrice} L.E.`;
+window.open('https://wa.me/201010660018?text='+encodeURIComponent(msg),'_blank');
 }
 
-let name=document.getElementById('customerName').value.trim();
-let phone=document.getElementById('customerPhone').value.trim();
-let address=document.getElementById('customerAddress').value.trim();
-
-if(!name||!phone||!address){
-alert(tr[lang].complete);
-return;
+function setLang(l){
+lang=l;
+document.documentElement.lang=l;
+document.documentElement.dir=l==='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-ar]').forEach(e=>e.textContent=e.dataset[l]);
+renderProducts();renderCart();
+}
+function showLang(){
+let l=prompt('Type ar for Arabic or en for English');
+if(l==='ar'||l==='en')setLang(l);
 }
 
-let message=tr[lang].order+'\n\n';
+renderProducts();renderCart();
 
-message+=tr[lang].name+': '+name+'\n';
-message+=tr[lang].phone+': '+phone+'\n';
-message+=tr[lang].address+': '+address+'\n\n';
-
-cart.forEach(item=>{
-
-message+=item.name[lang]+
-' | '+item.size+
-' cm | Qty: '+item.quantity+
-' | '+item.price*item.quantity+' L.E.\n';
-
-});
-
-let total=cart.reduce((s,x)=>s+x.price*x.quantity,0);
-
-message+='\nTotal: '+total+' L.E.';
-
-window.open(
-'https://wa.me/201010660018?text='+encodeURIComponent(message),
-'_blank'
-);
-
+// First visit wheel
+if(!localStorage.getItem('kadrWheelPlayed')){
+wheelPanel.style.display='block';
 }
-
-renderProducts();
-renderCart();
-showLanguages();
-
 </script>
 </body>
 </html>
