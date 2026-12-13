@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Al Berwaz Store</title>
+<title>KADR POSTER</title>
 
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f7f6f3;color:#222}
 button{cursor:pointer;border:0;border-radius:8px;padding:12px}
 header{background:#171717;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:bold}
+.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
 .cartBtn{background:white;color:#111}
 .hero{text-align:center;padding:50px 20px;background:#e9e3d9}
 .hero h1{font-size:32px}
@@ -44,7 +44,7 @@ footer{text-align:center;background:#171717;color:white;padding:25px;margin-top:
 </div>
 
 <header>
-<div class="logo">🖼️ <span data-ar="البرواز" data-en="Al Berwaz">البرواز</span></div>
+<div class="logo">KADR POSTER</div>
 <div>
 <button onclick="showLanguages()">🌐</button>
 <button class="cartBtn" onclick="openCart()">
@@ -56,9 +56,9 @@ footer{text-align:center;background:#171717;color:white;padding:25px;margin-top:
 
 <section class="hero">
 <h1 data-ar="خلي لحظاتك ذكرى" data-en="Make Your Moments Memories">خلي لحظاتك ذكرى</h1>
-<p data-ar="براويز مميزة تضيف لمسة جميلة لكل مكان"
-data-en="Beautiful frames for your special moments">
-براويز مميزة تضيف لمسة جميلة لكل مكان
+<p data-ar="بوسترات مميزة تضيف لمسة جميلة لكل مكان"
+data-en="Beautiful posters for your special moments">
+بوسترات مميزة تضيف لمسة جميلة لكل مكان
 </p>
 <button onclick="document.getElementById('products').scrollIntoView()"
 data-ar="تسوق الآن" data-en="Shop Now">تسوق الآن</button>
@@ -99,7 +99,8 @@ data-ar="تأكيد الطلب عبر واتساب" data-en="Place Order via Wha
 </div>
 
 <footer>
-<span data-ar="متجر البرواز © 2026" data-en="Al Berwaz Store © 2026">متجر البرواز © 2026</span>
+<strong>KADR POSTER</strong>
+<p>© 2026 All Rights Reserved</p>
 </footer>
 
 <script>
@@ -111,21 +112,21 @@ const products=[
 
 {
 id:1,
-name:{ar:'برواز الذكريات',en:'Memory Frame'},
+name:{ar:'بوستر الذكريات',en:'Memory Poster'},
 image:'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=700',
 prices:{"20x30":150,"30x40":220}
 },
 
 {
 id:2,
-name:{ar:'برواز فني',en:'Art Frame'},
+name:{ar:'بوستر فني',en:'Art Poster'},
 image:'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=700',
 prices:{"20x30":170,"30x40":250}
 },
 
 {
 id:3,
-name:{ar:'برواز مودرن',en:'Modern Frame'},
+name:{ar:'بوستر مودرن',en:'Modern Poster'},
 image:'https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=700',
 prices:{"20x30":180,"30x40":270}
 }
@@ -133,6 +134,7 @@ prices:{"20x30":180,"30x40":270}
 ];
 
 const tr={
+
 ar:{
 name:'الاسم بالكامل',
 phone:'رقم الهاتف',
@@ -144,8 +146,9 @@ remove:'حذف',
 add:'أضف للسلة',
 added:'تمت إضافة المنتج للسلة ❤️',
 complete:'من فضلك أكمل بيانات التوصيل',
-order:'طلب جديد من متجر البرواز'
+order:'طلب جديد من KADR POSTER'
 },
+
 en:{
 name:'Full Name',
 phone:'Phone Number',
@@ -157,8 +160,9 @@ remove:'Remove',
 add:'Add to Cart',
 added:'Product added to cart ❤️',
 complete:'Please complete your delivery details',
-order:'New Order - Al Berwaz Store'
+order:'New Order - KADR POSTER'
 }
+
 };
 
 function setLanguage(language){
@@ -199,7 +203,7 @@ document.getElementById('products').innerHTML=products.map(p=>`
 
 <select id="size-${p.id}" onchange="updatePrice(${p.id})">
 
-<option value="30x30">20 × 30 cm</option>
+<option value="20x30">20 × 30 cm</option>
 
 <option value="30x40">30 × 40 cm</option>
 
