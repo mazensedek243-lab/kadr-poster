@@ -7,7 +7,7 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f7f6f3;color:#222}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f6f3;color:#222}
 button{cursor:pointer;border:0;border-radius:8px;padding:12px}
 header{background:#171717;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
 .logo{font-size:23px;font-weight:bold}
@@ -18,7 +18,7 @@ header{background:#171717;color:white;padding:18px 5%;display:flex;justify-conte
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
 .card{background:white;padding:15px;border-radius:12px;box-shadow:0 3px 12px #0001}
 .card img{width:100%;height:230px;object-fit:cover;border-radius:8px}
-select,input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
+select,input,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
 .primary{background:#171717;color:white;width:100%;margin-top:8px}
 #cartPanel,#languagePanel{display:none;position:fixed;inset:0;background:#0009;z-index:20}
 .cartBox{background:white;width:95%;max-width:550px;height:100%;margin-left:auto;padding:22px;overflow:auto}
@@ -35,69 +35,71 @@ footer{text-align:center;background:#171717;color:white;padding:25px;margin-top:
 <body>
 
 <div id="languagePanel">
- <div class="langBox">
-  <h2>Choose Your Language</h2>
-  <p>اختر اللغة</p>
-  <button class="langBtn" onclick="setLanguage('ar')">🇪🇬 العربية</button>
-  <button class="langBtn" onclick="setLanguage('en')">🇬🇧 English</button>
- </div>
+<div class="langBox">
+<h2>Choose Your Language</h2>
+<p>اختر اللغة</p>
+<button class="langBtn" onclick="setLanguage('ar')">🇪🇬 العربية</button>
+<button class="langBtn" onclick="setLanguage('en')">🇬🇧 English</button>
+</div>
 </div>
 
 <header>
- <div class="logo">🖼️ <span data-ar="البرواز" data-en="Al Berwaz">البرواز</span></div>
- <div>
-  <button onclick="showLanguages()">🌐</button>
-  <button class="cartBtn" onclick="openCart()">
-   🛒 <span data-ar="السلة" data-en="Cart">السلة</span>
-   (<span id="cartCount">0</span>)
-  </button>
- </div>
+<div class="logo">🖼️ <span data-ar="البرواز" data-en="Al Berwaz">البرواز</span></div>
+<div>
+<button onclick="showLanguages()">🌐</button>
+<button class="cartBtn" onclick="openCart()">
+🛒 <span data-ar="السلة" data-en="Cart">السلة</span>
+(<span id="cartCount">0</span>)
+</button>
+</div>
 </header>
 
 <section class="hero">
- <h1 data-ar="خلي لحظاتك ذكرى" data-en="Make Your Moments Memories">خلي لحظاتك ذكرى</h1>
- <p data-ar="براويز مميزة تضيف لمسة جميلة لكل مكان"
- data-en="Beautiful frames for your special moments">
- براويز مميزة تضيف لمسة جميلة لكل مكان
- </p>
- <button onclick="document.getElementById('products').scrollIntoView()"
- data-ar="تسوق الآن" data-en="Shop Now">تسوق الآن</button>
+<h1 data-ar="خلي لحظاتك ذكرى" data-en="Make Your Moments Memories">خلي لحظاتك ذكرى</h1>
+<p data-ar="براويز مميزة تضيف لمسة جميلة لكل مكان"
+data-en="Beautiful frames for your special moments">
+براويز مميزة تضيف لمسة جميلة لكل مكان
+</p>
+<button onclick="document.getElementById('products').scrollIntoView()"
+data-ar="تسوق الآن" data-en="Shop Now">تسوق الآن</button>
 </section>
 
 <div class="container">
- <h2 data-ar="منتجاتنا" data-en="Our Products">منتجاتنا</h2>
- <div class="products" id="products"></div>
+<h2 data-ar="منتجاتنا" data-en="Our Products">منتجاتنا</h2>
+<div class="products" id="products"></div>
 </div>
 
 <div id="cartPanel">
- <div class="cartBox">
-  <div class="cartHead">
-   <h2 data-ar="سلة مشترياتك" data-en="Your Cart">سلة مشترياتك</h2>
-   <button onclick="closeCart()">✖</button>
-  </div>
+<div class="cartBox">
 
-  <div id="cartItems"></div>
+<div class="cartHead">
+<h2 data-ar="سلة مشترياتك" data-en="Your Cart">سلة مشترياتك</h2>
+<button onclick="closeCart()">✖</button>
+</div>
 
-  <div class="total">
-   <span data-ar="الإجمالي:" data-en="Total:">الإجمالي:</span>
-   <span id="total">0</span> L.E.
-  </div>
+<div id="cartItems"></div>
 
-  <h3 data-ar="بيانات التوصيل" data-en="Delivery Details">بيانات التوصيل</h3>
+<div class="total">
+<span data-ar="الإجمالي:" data-en="Total:">الإجمالي:</span>
+<span id="total">0</span> L.E.
+</div>
 
-  <input id="customerName" placeholder="الاسم بالكامل">
-  <input id="customerPhone" placeholder="رقم الهاتف" type="tel">
-  <textarea id="customerAddress" placeholder="العنوان بالتفصيل"></textarea>
+<h3 data-ar="بيانات التوصيل" data-en="Delivery Details">بيانات التوصيل</h3>
 
-  <button class="checkout" onclick="checkout()"
-  data-ar="تأكيد الطلب عبر واتساب" data-en="Place Order via WhatsApp">
-  تأكيد الطلب عبر واتساب
-  </button>
- </div>
+<input id="customerName" placeholder="الاسم بالكامل">
+<input id="customerPhone" placeholder="رقم الهاتف" type="tel">
+<textarea id="customerAddress" placeholder="العنوان بالتفصيل"></textarea>
+
+<button class="checkout" onclick="checkout()"
+data-ar="تأكيد الطلب عبر واتساب" data-en="Place Order via WhatsApp">
+تأكيد الطلب عبر واتساب
+</button>
+
+</div>
 </div>
 
 <footer>
- <span data-ar="متجر البرواز © 2026" data-en="Al Berwaz Store © 2026">متجر البرواز © 2026</span>
+<span data-ar="متجر البرواز © 2026" data-en="Al Berwaz Store © 2026">متجر البرواز © 2026</span>
 </footer>
 
 <script>
@@ -106,24 +108,28 @@ let lang='ar';
 let cart=[];
 
 const products=[
+
 {
 id:1,
 name:{ar:'برواز الذكريات',en:'Memory Frame'},
 image:'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=700',
-prices:{'20x30':150,'30x40':220}
+prices:{"20x30":150,"30x40":220}
 },
+
 {
 id:2,
 name:{ar:'برواز فني',en:'Art Frame'},
 image:'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=700',
-prices:{'20x30':170,'30x40':250}
+prices:{"20x30":170,"30x40":250}
 },
+
 {
 id:3,
 name:{ar:'برواز مودرن',en:'Modern Frame'},
 image:'https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=700',
-prices:{'20x30':180,'30x40':270}
+prices:{"20x30":180,"30x40":270}
 }
+
 ];
 
 const tr={
@@ -134,13 +140,11 @@ address:'العنوان بالتفصيل',
 empty:'السلة فارغة',
 size:'المقاس',
 price:'السعر',
-quantity:'الكمية',
 remove:'حذف',
 add:'أضف للسلة',
 added:'تمت إضافة المنتج للسلة ❤️',
 complete:'من فضلك أكمل بيانات التوصيل',
-order:'طلب جديد من متجر البرواز',
-thanks:'شكراً لثقتكم'
+order:'طلب جديد من متجر البرواز'
 },
 en:{
 name:'Full Name',
@@ -149,18 +153,18 @@ address:'Full Delivery Address',
 empty:'Your cart is empty',
 size:'Size',
 price:'Price',
-quantity:'Quantity',
 remove:'Remove',
 add:'Add to Cart',
 added:'Product added to cart ❤️',
 complete:'Please complete your delivery details',
-order:'New Order - Al Berwaz Store',
-thanks:'Thank you for shopping'
+order:'New Order - Al Berwaz Store'
 }
 };
 
 function setLanguage(language){
+
 lang=language;
+
 document.documentElement.lang=lang;
 document.documentElement.dir=lang==='ar'?'rtl':'ltr';
 
@@ -176,6 +180,7 @@ document.getElementById('languagePanel').style.display='none';
 
 renderProducts();
 renderCart();
+
 }
 
 function showLanguages(){
@@ -183,14 +188,21 @@ document.getElementById('languagePanel').style.display='block';
 }
 
 function renderProducts(){
+
 document.getElementById('products').innerHTML=products.map(p=>`
+
 <div class="card">
-<img src="${p.image}" alt="">
+
+<img src="${p.image}" alt="${p.name[lang]}">
+
 <h3>${p.name[lang]}</h3>
 
 <select id="size-${p.id}" onchange="updatePrice(${p.id})">
+
 <option value="20x30">20 × 30 cm</option>
+
 <option value="30x40">30 × 40 cm</option>
+
 </select>
 
 <p>
@@ -201,32 +213,44 @@ ${tr[lang].price}:
 <button class="primary" onclick="addToCart(${p.id})">
 ${tr[lang].add}
 </button>
+
 </div>
+
 `).join('');
+
 }
 
 function updatePrice(id){
+
 let p=products.find(x=>x.id===id);
 let size=document.getElementById('size-'+id).value;
+
 document.getElementById('price-'+id).textContent=p.prices[size];
+
 }
 
 function addToCart(id){
+
 let p=products.find(x=>x.id===id);
 let size=document.getElementById('size-'+id).value;
+
 let found=cart.find(x=>x.id===id&&x.size===size);
 
-if(found)found.quantity++;
-else cart.push({
+if(found){
+found.quantity++;
+}else{
+cart.push({
 id,
 name:p.name,
 size,
 price:p.prices[size],
 quantity:1
 });
+}
 
 renderCart();
 alert(tr[lang].added);
+
 }
 
 function openCart(){
@@ -239,9 +263,15 @@ document.getElementById('cartPanel').style.display='none';
 }
 
 function changeQty(i,n){
+
 cart[i].quantity+=n;
-if(cart[i].quantity<=0)cart.splice(i,1);
+
+if(cart[i].quantity<=0){
+cart.splice(i,1);
+}
+
 renderCart();
+
 }
 
 function removeItem(i){
@@ -250,23 +280,39 @@ renderCart();
 }
 
 function renderCart(){
+
 let box=document.getElementById('cartItems');
 
 if(!cart.length){
+
 box.innerHTML='<p>'+tr[lang].empty+'</p>';
+
 }else{
+
 box.innerHTML=cart.map((item,i)=>`
+
 <div class="cartItem">
+
 <h3>${item.name[lang]}</h3>
+
 <p>${tr[lang].size}: ${item.size.replace('x',' × ')} cm</p>
+
 <p>${item.price} L.E.</p>
+
 <button onclick="changeQty(${i},-1)">−</button>
+
 ${item.quantity}
+
 <button onclick="changeQty(${i},1)">+</button>
+
 <p>${item.price*item.quantity} L.E.</p>
+
 <button onclick="removeItem(${i})">${tr[lang].remove}</button>
+
 </div>
+
 `).join('');
+
 }
 
 let total=cart.reduce((s,x)=>s+x.price*x.quantity,0);
@@ -274,35 +320,49 @@ let count=cart.reduce((s,x)=>s+x.quantity,0);
 
 document.getElementById('total').textContent=total;
 document.getElementById('cartCount').textContent=count;
+
 }
 
 function checkout(){
 
-if(!cart.length)return alert(tr[lang].empty);
+if(!cart.length){
+alert(tr[lang].empty);
+return;
+}
 
 let name=document.getElementById('customerName').value.trim();
 let phone=document.getElementById('customerPhone').value.trim();
 let address=document.getElementById('customerAddress').value.trim();
 
-if(!name||!phone||!address)return alert(tr[lang].complete);
+if(!name||!phone||!address){
+alert(tr[lang].complete);
+return;
+}
 
 let message=tr[lang].order+'\n\n';
+
 message+=tr[lang].name+': '+name+'\n';
 message+=tr[lang].phone+': '+phone+'\n';
 message+=tr[lang].address+': '+address+'\n\n';
 
 cart.forEach(item=>{
-message+=item.name[lang]+' | '+item.size+' cm | Qty: '+item.quantity+
+
+message+=item.name[lang]+
+' | '+item.size+
+' cm | Qty: '+item.quantity+
 ' | '+item.price*item.quantity+' L.E.\n';
+
 });
 
 let total=cart.reduce((s,x)=>s+x.price*x.quantity,0);
+
 message+='\nTotal: '+total+' L.E.';
 
 window.open(
 'https://wa.me/201010660018?text='+encodeURIComponent(message),
 '_blank'
 );
+
 }
 
 renderProducts();
