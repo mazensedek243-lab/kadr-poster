@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KADER POSTERS</title>
+<title>متجر البرواز</title>
 
 <style>
 * {
@@ -13,130 +13,111 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #111;
-  color: white;
+  background: #f5f5f5;
+  color: #222;
 }
 
 header {
-  background: #000;
-  padding: 25px 15px;
-  text-align: center;
-  border-bottom: 1px solid #333;
+  background: #111;
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 header h1 {
-  letter-spacing: 3px;
-  margin: 0;
-}
-
-header p {
-  color: #aaa;
+  font-size: 22px;
 }
 
 button {
   cursor: pointer;
   border: none;
-  padding: 12px 16px;
-  border-radius: 7px;
-  font-weight: bold;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 16px;
 }
 
-.cart-open {
+.cart-btn {
   background: white;
   color: black;
-  margin-top: 10px;
+}
+
+.container {
+  padding: 20px;
+  max-width: 1000px;
+  margin: auto;
 }
 
 .products {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 18px;
-  padding: 20px;
-  max-width: 1100px;
-  margin: auto;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
 }
 
 .product {
-  background: #1c1c1c;
-  padding: 12px;
+  background: white;
   border-radius: 12px;
+  padding: 15px;
   text-align: center;
-  border: 1px solid #333;
+  box-shadow: 0 3px 10px #0001;
 }
 
 .product img {
   width: 100%;
-  aspect-ratio: 1;
+  height: 220px;
   object-fit: cover;
   border-radius: 8px;
 }
 
-.product h3 {
-  margin: 12px 0 5px;
+select, input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
 }
 
-.price {
-  color: #ddd;
-  margin: 10px;
-}
-
-.add {
-  background: white;
-  color: black;
+.add-btn {
+  background: #111;
+  color: white;
   width: 100%;
 }
 
 #cart {
   display: none;
-  background: #1b1b1b;
+  background: white;
   padding: 20px;
-  margin: 20px auto;
-  max-width: 700px;
+  margin-top: 25px;
   border-radius: 12px;
-  border: 1px solid #444;
 }
 
 .cart-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 0;
-  border-bottom: 1px solid #333;
-  flex-wrap: wrap;
+  border-bottom: 1px solid #ddd;
+  padding: 15px 0;
 }
 
-.cart-item button {
-  padding: 7px 12px;
+.remove-btn {
+  background: #ddd;
+  margin-top: 8px;
 }
 
-input, textarea {
-  width: 100%;
-  padding: 13px;
-  margin: 8px 0;
-  border-radius: 7px;
-  border: 1px solid #444;
-  background: #111;
+.checkout {
+  background: #128c7e;
   color: white;
-  font-size: 16px;
-}
-
-.order {
-  background: #25d366;
-  color: #000;
   width: 100%;
-  margin-top: 12px;
+  margin-top: 15px;
 }
 
-.close {
-  background: #333;
-  color: white;
+.total {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 20px 0;
 }
 
 footer {
   text-align: center;
   padding: 25px;
-  color: #777;
 }
 </style>
 </head>
@@ -144,204 +125,216 @@ footer {
 <body>
 
 <header>
-  <h1>KADER POSTERS</h1>
-  <p>YOUR WALL. YOUR STYLE.</p>
-  <button class="cart-open" onclick="toggleCart()">
-    🛒 افتح السلة (<span id="cartCount">0</span>)
+  <h1>متجر البرواز</h1>
+  <button class="cart-btn" onclick="toggleCart()">
+    🛒 السلة (<span id="count">0</span>)
   </button>
 </header>
 
-<section class="products" id="products"></section>
+<div class="container">
 
-<section id="cart">
-  <h2>🛒 سلة المشتريات</h2>
-  <div id="cartItems"></div>
+<h2>منتجاتنا</h2>
 
-  <h3>الإجمالي: <span id="total">0</span> جنيه</h3>
+<div class="products">
 
-  <hr>
+<div class="product">
 
-  <h3>بيانات العميل</h3>
-  <input id="customerName" placeholder="الاسم بالكامل">
-  <input id="customerPhone" placeholder="رقم الهاتف" type="tel">
-  <textarea id="customerAddress" placeholder="العنوان بالتفصيل"></textarea>
+<img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600"
+alt="برواز">
 
-  <button class="order" onclick="sendOrder()">
-    تأكيد الطلب عبر واتساب
-  </button>
+<h3>برواز الصور</h3>
 
-  <button class="close" onclick="toggleCart()" style="margin-top:10px">
-    إغلاق السلة
-  </button>
-</section>
+<p>اختار المقاس المناسب ليك</p>
+
+<select id="size">
+<option value="20x20">20 × 20 سم</option>
+<option value="20x40">20 × 40 سم</option>
+</select>
+
+<p>السعر: <span id="price">150</span> جنيه</p>
+
+<button class="add-btn" onclick="addToCart()">
+أضف إلى السلة
+</button>
+
+</div>
+</div>
+
+<div id="cart">
+
+<h2>🛒 سلة مشترياتك</h2>
+
+<div id="items"></div>
+
+<div class="total">
+الإجمالي: <span id="total">0</span> جنيه
+</div>
+
+<h3>بيانات العميل</h3>
+
+<input id="customer" placeholder="اسمك بالكامل">
+
+<input id="phone" placeholder="رقم هاتفك" type="tel">
+
+<input id="address" placeholder="عنوان التوصيل بالتفصيل">
+
+<button class="checkout" onclick="checkout()">
+تأكيد الطلب عبر واتساب
+</button>
+
+</div>
+
+</div>
 
 <footer>
-  KADER POSTERS © 2026
+متجر البرواز © 2026
 </footer>
 
 <script>
-const products = [
-  {name:"Lamine Yamal", size:"20×40 cm", price:360},
-  {name:"Aston Martin", size:"20×40 cm", price:360},
-  {name:"Cristiano Ronaldo", size:"20×40 cm", price:360},
-  {name:"TUL8ATE", size:"20×40 cm", price:360},
-  {name:"Cristiano Ronaldo", size:"20×40 cm", price:360},
-  {name:"TUL8ATE", size:"20×20 cm", price:180},
-  {name:"Yourself", size:"20×40 cm", price:360},
-  {name:"Star Boy", size:"20×40 cm", price:360},
-  {name:"TUL8ATE", size:"20×20 cm", price:180},
-  {name:"Breaking Bad", size:"20×40 cm", price:360},
-  {name:"Messi", size:"20×40 cm", price:360},
-  {name:"Porsche", size:"20×40 cm", price:360}
-];
 
 let cart = [];
 
-function renderProducts() {
-  const container = document.getElementById("products");
+const prices = {
+  "20x20": 150,
+  "20x40": 220
+};
 
-  container.innerHTML = products.map((product, index) => `
-    <div class="product">
-      <img src="https://placehold.co/400x400/222222/ffffff?text=KADER+${index+1}"
-           alt="${product.name}">
-      <h3>${product.name}</h3>
-      <p>${product.size}</p>
-      <p class="price">${product.price} جنيه</p>
-      <button class="add" onclick="addToCart(${index})">
-        أضف إلى السلة
-      </button>
-    </div>
-  `).join("");
-}
+document.getElementById("size").addEventListener("change", function() {
+  document.getElementById("price").textContent = prices[this.value];
+});
 
-function addToCart(index) {
-  const existing = cart.find(item => item.index === index);
+function addToCart() {
+
+  const size = document.getElementById("size").value;
+  const price = prices[size];
+
+  const existing = cart.find(item => item.size === size);
 
   if (existing) {
     existing.quantity++;
   } else {
     cart.push({
-      index: index,
+      name: "برواز الصور",
+      size: size,
+      price: price,
       quantity: 1
     });
   }
 
   renderCart();
+
+  alert("تم إضافة المنتج إلى السلة 🛒");
+}
+
+function toggleCart() {
+
+  const cartDiv = document.getElementById("cart");
+
+  cartDiv.style.display =
+    cartDiv.style.display === "block" ? "none" : "block";
+
+  renderCart();
+}
+
+function renderCart() {
+
+  const itemsDiv = document.getElementById("items");
+
+  itemsDiv.innerHTML = "";
+
+  let total = 0;
+  let count = 0;
+
+  cart.forEach((item, index) => {
+
+    total += item.price * item.quantity;
+    count += item.quantity;
+
+    itemsDiv.innerHTML += `
+      <div class="cart-item">
+        <h3>${item.name}</h3>
+        <p>المقاس: ${item.size.replace("x"," × ")}</p>
+        <p>السعر: ${item.price} جنيه</p>
+
+        <p>
+          الكمية:
+          <button onclick="changeQuantity(${index},-1)">−</button>
+          ${item.quantity}
+          <button onclick="changeQuantity(${index},1)">+</button>
+        </p>
+
+        <button class="remove-btn"
+        onclick="removeItem(${index})">
+        حذف المنتج
+        </button>
+      </div>
+    `;
+  });
+
+  document.getElementById("total").textContent = total;
+  document.getElementById("count").textContent = count;
 }
 
 function changeQuantity(index, amount) {
-  const item = cart.find(item => item.index === index);
 
-  if (!item) return;
+  cart[index].quantity += amount;
 
-  item.quantity += amount;
-
-  if (item.quantity <= 0) {
-    cart = cart.filter(item => item.index !== index);
+  if (cart[index].quantity <= 0) {
+    cart.splice(index, 1);
   }
 
   renderCart();
 }
 
 function removeItem(index) {
-  cart = cart.filter(item => item.index !== index);
+
+  cart.splice(index, 1);
   renderCart();
 }
 
-function renderCart() {
-  const container = document.getElementById("cartItems");
-  let total = 0;
-  let count = 0;
+function checkout() {
 
-  container.innerHTML = cart.map(item => {
-    const product = products[item.index];
-    const subtotal = product.price * item.quantity;
-
-    total += subtotal;
-    count += item.quantity;
-
-    return `
-      <div class="cart-item">
-        <div>
-          <strong>${product.name}</strong><br>
-          ${product.price} جنيه × ${item.quantity}
-          = ${subtotal} جنيه
-        </div>
-
-        <div>
-          <button onclick="changeQuantity(${item.index},1)">+</button>
-          <button onclick="changeQuantity(${item.index},-1)">−</button>
-          <button onclick="removeItem(${item.index})">حذف</button>
-        </div>
-      </div>
-    `;
-  }).join("");
-
-  if (cart.length === 0) {
-    container.innerHTML = "<p>السلة فارغة.</p>";
-  }
-
-  document.getElementById("total").textContent = total;
-  document.getElementById("cartCount").textContent = count;
-}
-
-function toggleCart() {
-  const cartElement = document.getElementById("cart");
-
-  cartElement.style.display =
-    cartElement.style.display === "block" ? "none" : "block";
-
-  cartElement.scrollIntoView({behavior:"smooth"});
-}
-
-function sendOrder() {
   if (cart.length === 0) {
     alert("السلة فارغة!");
     return;
   }
 
-  const name = document.getElementById("customerName").value.trim();
-  const phone = document.getElementById("customerPhone").value.trim();
-  const address = document.getElementById("customerAddress").value.trim();
+  const name = document.getElementById("customer").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const address = document.getElementById("address").value.trim();
 
   if (!name || !phone || !address) {
-    alert("من فضلك اكتب الاسم ورقم الهاتف والعنوان.");
+    alert("من فضلك اكتب الاسم ورقم الهاتف والعنوان");
     return;
   }
 
-  let total = 0;
-  let message = "طلب جديد من KADER POSTERS%0A%0A";
+  let message = "طلب جديد من متجر البرواز%0A%0A";
 
-  message += "الاسم: " + encodeURIComponent(name) + "%0A";
-  message += "رقم الهاتف: " + encodeURIComponent(phone) + "%0A";
-  message += "العنوان: " + encodeURIComponent(address) + "%0A%0A";
-  message += "المنتجات:%0A";
+  message += "الاسم: " + name + "%0A";
+  message += "الهاتف: " + phone + "%0A";
+  message += "العنوان: " + address + "%0A%0A";
 
   cart.forEach(item => {
-    const product = products[item.index];
-    const subtotal = product.price * item.quantity;
-
-    total += subtotal;
-
-    message += encodeURIComponent(
-      product.name + " - " + product.size +
-      " - الكمية: " + item.quantity +
-      " - السعر: " + subtotal + " جنيه"
-    ) + "%0A";
+    message +=
+      item.name +
+      " - المقاس " + item.size +
+      " - الكمية " + item.quantity +
+      " - السعر " + (item.price * item.quantity) +
+      " جنيه%0A";
   });
 
-  message += "%0Aالإجمالي: " + total + " جنيه";
+  message += "%0Aالإجمالي: " +
+    cart.reduce((sum,item) => sum + item.price * item.quantity,0) +
+    " جنيه";
 
-  const storeNumber = "201010660018";
+  const whatsappNumber = "201010660018";
 
-  const whatsappURL =
-    "https://wa.me/" + storeNumber + "?text=" + message;
-
-  window.open(whatsappURL, "_blank");
+  window.open(
+    "https://wa.me/" + whatsappNumber + "?text=" + message,
+    "_blank"
+  );
 }
 
-renderProducts();
-renderCart();
 </script>
 
 </body>
