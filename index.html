@@ -6,118 +6,150 @@
 <title>متجر البرواز</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f7f6f3;
+color:#222;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f5f5;
-  color: #222;
+header{
+background:#171717;
+color:white;
+padding:18px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
 }
 
-header {
-  background: #111;
-  color: white;
-  padding: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.logo{font-size:25px;font-weight:bold}
+
+button{
+cursor:pointer;
+border:0;
+border-radius:8px;
+padding:12px;
 }
 
-header h1 {
-  font-size: 22px;
+.cartButton{
+background:white;
+color:#111;
+font-weight:bold;
 }
 
-button {
-  cursor: pointer;
-  border: none;
-  border-radius: 8px;
-  padding: 12px;
-  font-size: 16px;
+.hero{
+padding:55px 20px;
+text-align:center;
+background:#e9e3d9;
 }
 
-.cart-btn {
-  background: white;
-  color: black;
+.hero h1{font-size:34px}
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:25px;
 }
 
-.container {
-  padding: 20px;
-  max-width: 1000px;
-  margin: auto;
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px;
 }
 
-.products {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 20px;
+.card{
+background:white;
+border-radius:14px;
+padding:15px;
+box-shadow:0 3px 15px #0001;
 }
 
-.product {
-  background: white;
-  border-radius: 12px;
-  padding: 15px;
-  text-align: center;
-  box-shadow: 0 3px 10px #0001;
+.card img{
+width:100%;
+height:240px;
+object-fit:cover;
+border-radius:10px;
 }
 
-.product img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 8px;
+.price{
+font-size:19px;
+font-weight:bold;
 }
 
-select, input {
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  border: 1px solid #ccc;
-  border-radius: 8px;
+select,input,textarea{
+width:100%;
+padding:13px;
+margin:8px 0;
+border:1px solid #ddd;
+border-radius:8px;
+font-size:15px;
 }
 
-.add-btn {
-  background: #111;
-  color: white;
-  width: 100%;
+.primary{
+background:#171717;
+color:white;
+width:100%;
+margin-top:8px;
 }
 
-#cart {
-  display: none;
-  background: white;
-  padding: 20px;
-  margin-top: 25px;
-  border-radius: 12px;
+#cartPanel{
+display:none;
+position:fixed;
+inset:0;
+background:#0008;
+z-index:10;
 }
 
-.cart-item {
-  border-bottom: 1px solid #ddd;
-  padding: 15px 0;
+.cartBox{
+background:white;
+width:95%;
+max-width:550px;
+height:100%;
+margin-right:auto;
+padding:22px;
+overflow:auto;
 }
 
-.remove-btn {
-  background: #ddd;
-  margin-top: 8px;
+.cartHead{
+display:flex;
+justify-content:space-between;
+align-items:center;
 }
 
-.checkout {
-  background: #128c7e;
-  color: white;
-  width: 100%;
-  margin-top: 15px;
+.cartItem{
+border-bottom:1px solid #ddd;
+padding:15px 0;
 }
 
-.total {
-  font-size: 22px;
-  font-weight: bold;
-  margin: 20px 0;
+.remove{background:#eee}
+
+.total{
+font-size:23px;
+font-weight:bold;
+margin:20px 0;
 }
 
-footer {
-  text-align: center;
-  padding: 25px;
+.checkout{
+background:#128c7e;
+color:white;
+width:100%;
+font-size:17px;
+}
+
+.empty{
+text-align:center;
+padding:30px;
+color:#777;
+}
+
+footer{
+background:#171717;
+color:white;
+padding:30px;
+text-align:center;
+margin-top:40px;
 }
 </style>
 </head>
@@ -125,215 +157,325 @@ footer {
 <body>
 
 <header>
-  <h1>متجر البرواز</h1>
-  <button class="cart-btn" onclick="toggleCart()">
-    🛒 السلة (<span id="count">0</span>)
-  </button>
+<div class="logo">🖼️ البرواز</div>
+
+<button class="cartButton" onclick="openCart()">
+🛒 السلة (<span id="cartCount">0</span>)
+</button>
 </header>
 
-<div class="container">
-
-<h2>منتجاتنا</h2>
-
-<div class="products">
-
-<div class="product">
-
-<img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600"
-alt="برواز">
-
-<h3>برواز الصور</h3>
-
-<p>اختار المقاس المناسب ليك</p>
-
-<select id="size">
-<option value="20x20">20 × 20 سم</option>
-<option value="20x40">20 × 40 سم</option>
-</select>
-
-<p>السعر: <span id="price">150</span> جنيه</p>
-
-<button class="add-btn" onclick="addToCart()">
-أضف إلى السلة
+<section class="hero">
+<h1>خلي لحظاتك ذكرى</h1>
+<p>براويز مميزة تضيف لمسة جميلة لكل مكان</p>
+<button onclick="document.getElementById('products').scrollIntoView()">
+تسوق الآن
 </button>
+</section>
 
+<div class="container">
+<h2>منتجاتنا</h2>
+<div class="products" id="products"></div>
 </div>
-</div>
 
-<div id="cart">
+<div id="cartPanel">
+<div class="cartBox">
 
+<div class="cartHead">
 <h2>🛒 سلة مشترياتك</h2>
+<button onclick="closeCart()">✖</button>
+</div>
 
-<div id="items"></div>
+<div id="cartItems"></div>
 
 <div class="total">
-الإجمالي: <span id="total">0</span> جنيه
+الإجمالي: <span id="total">0</span> L.E.
 </div>
 
-<h3>بيانات العميل</h3>
+<h3>بيانات التوصيل</h3>
 
-<input id="customer" placeholder="اسمك بالكامل">
+<input id="customerName" placeholder="الاسم بالكامل">
 
-<input id="phone" placeholder="رقم هاتفك" type="tel">
+<input id="customerPhone" placeholder="رقم الهاتف" type="tel">
 
-<input id="address" placeholder="عنوان التوصيل بالتفصيل">
+<textarea id="customerAddress" placeholder="العنوان بالتفصيل"></textarea>
 
 <button class="checkout" onclick="checkout()">
 تأكيد الطلب عبر واتساب
 </button>
 
 </div>
-
 </div>
 
 <footer>
 متجر البرواز © 2026
+<p>شكراً لثقتكم بنا ❤️</p>
 </footer>
 
 <script>
 
-let cart = [];
+const products = [
 
-const prices = {
-  "20x20": 150,
-  "20x40": 220
-};
+{
+id:1,
+name:"برواز الذكريات",
+image:"https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=700",
+prices:{"20x20":150,"20x40":220}
+},
 
-document.getElementById("size").addEventListener("change", function() {
-  document.getElementById("price").textContent = prices[this.value];
+{
+id:2,
+name:"برواز فني",
+image:"https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=700",
+prices:{"20x20":170,"20x40":250}
+},
+
+{
+id:3,
+name:"برواز مودرن",
+image:"https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?w=700",
+prices:{"20x20":180,"20x40":270}
+}
+
+];
+
+let cart=[];
+
+function renderProducts(){
+
+const container=document.getElementById("products");
+
+container.innerHTML=products.map(p=>`
+
+<div class="card">
+
+<img src="${p.image}" alt="${p.name}">
+
+<h3>${p.name}</h3>
+
+<p>اختار المقاس المناسب:</p>
+
+<select id="size-${p.id}" onchange="updatePrice(${p.id})">
+
+<option value="20x20">20 × 20 cm</option>
+
+<option value="20x40">20 × 40 cm</option>
+
+</select>
+
+<p class="price">
+السعر:
+<span id="price-${p.id}">${p.prices["20x20"]}</span>
+L.E.
+</p>
+
+<button class="primary" onclick="addToCart(${p.id})">
+أضف للسلة 🛒
+</button>
+
+</div>
+
+`).join("");
+
+}
+
+function updatePrice(id){
+
+const product=products.find(p=>p.id===id);
+
+const size=document.getElementById("size-"+id).value;
+
+document.getElementById("price-"+id).textContent=
+product.prices[size];
+
+}
+
+function addToCart(id){
+
+const product=products.find(p=>p.id===id);
+
+const size=document.getElementById("size-"+id).value;
+
+const price=product.prices[size];
+
+const existing=cart.find(i=>i.id===id&&i.size===size);
+
+if(existing){
+
+existing.quantity++;
+
+}else{
+
+cart.push({
+id,
+name:product.name,
+size,
+price,
+quantity:1
 });
 
-function addToCart() {
-
-  const size = document.getElementById("size").value;
-  const price = prices[size];
-
-  const existing = cart.find(item => item.size === size);
-
-  if (existing) {
-    existing.quantity++;
-  } else {
-    cart.push({
-      name: "برواز الصور",
-      size: size,
-      price: price,
-      quantity: 1
-    });
-  }
-
-  renderCart();
-
-  alert("تم إضافة المنتج إلى السلة 🛒");
 }
 
-function toggleCart() {
+renderCart();
 
-  const cartDiv = document.getElementById("cart");
+alert("تمت إضافة المنتج للسلة ❤️");
 
-  cartDiv.style.display =
-    cartDiv.style.display === "block" ? "none" : "block";
-
-  renderCart();
 }
 
-function renderCart() {
+function openCart(){
 
-  const itemsDiv = document.getElementById("items");
+document.getElementById("cartPanel").style.display="block";
 
-  itemsDiv.innerHTML = "";
+renderCart();
 
-  let total = 0;
-  let count = 0;
-
-  cart.forEach((item, index) => {
-
-    total += item.price * item.quantity;
-    count += item.quantity;
-
-    itemsDiv.innerHTML += `
-      <div class="cart-item">
-        <h3>${item.name}</h3>
-        <p>المقاس: ${item.size.replace("x"," × ")}</p>
-        <p>السعر: ${item.price} جنيه</p>
-
-        <p>
-          الكمية:
-          <button onclick="changeQuantity(${index},-1)">−</button>
-          ${item.quantity}
-          <button onclick="changeQuantity(${index},1)">+</button>
-        </p>
-
-        <button class="remove-btn"
-        onclick="removeItem(${index})">
-        حذف المنتج
-        </button>
-      </div>
-    `;
-  });
-
-  document.getElementById("total").textContent = total;
-  document.getElementById("count").textContent = count;
 }
 
-function changeQuantity(index, amount) {
+function closeCart(){
 
-  cart[index].quantity += amount;
+document.getElementById("cartPanel").style.display="none";
 
-  if (cart[index].quantity <= 0) {
-    cart.splice(index, 1);
-  }
-
-  renderCart();
 }
 
-function removeItem(index) {
+function renderCart(){
 
-  cart.splice(index, 1);
-  renderCart();
+const container=document.getElementById("cartItems");
+
+if(cart.length===0){
+
+container.innerHTML=
+'<div class="empty">السلة فارغة حالياً 🛒</div>';
+
+}else{
+
+container.innerHTML=cart.map((item,index)=>`
+
+<div class="cartItem">
+
+<h3>${item.name}</h3>
+
+<p>المقاس: ${item.size.replace("x"," × ")} cm</p>
+
+<p>سعر القطعة: ${item.price} L.E.</p>
+
+<button onclick="changeQty(${index},-1)">−</button>
+
+${item.quantity}
+
+<button onclick="changeQty(${index},1)">+</button>
+
+<p>
+الإجمالي:
+${item.price*item.quantity} L.E.
+</p>
+
+<button class="remove" onclick="removeItem(${index})">
+حذف المنتج
+</button>
+
+</div>
+
+`).join("");
+
 }
 
-function checkout() {
+let total=cart.reduce(
+(sum,item)=>sum+item.price*item.quantity,0
+);
 
-  if (cart.length === 0) {
-    alert("السلة فارغة!");
-    return;
-  }
+let count=cart.reduce(
+(sum,item)=>sum+item.quantity,0
+);
 
-  const name = document.getElementById("customer").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const address = document.getElementById("address").value.trim();
+document.getElementById("total").textContent=total;
 
-  if (!name || !phone || !address) {
-    alert("من فضلك اكتب الاسم ورقم الهاتف والعنوان");
-    return;
-  }
+document.getElementById("cartCount").textContent=count;
 
-  let message = "طلب جديد من متجر البرواز%0A%0A";
-
-  message += "الاسم: " + name + "%0A";
-  message += "الهاتف: " + phone + "%0A";
-  message += "العنوان: " + address + "%0A%0A";
-
-  cart.forEach(item => {
-    message +=
-      item.name +
-      " - المقاس " + item.size +
-      " - الكمية " + item.quantity +
-      " - السعر " + (item.price * item.quantity) +
-      " جنيه%0A";
-  });
-
-  message += "%0Aالإجمالي: " +
-    cart.reduce((sum,item) => sum + item.price * item.quantity,0) +
-    " جنيه";
-
-  const whatsappNumber = "201010660018";
-
-  window.open(
-    "https://wa.me/" + whatsappNumber + "?text=" + message,
-    "_blank"
-  );
 }
+
+function changeQty(index,amount){
+
+cart[index].quantity+=amount;
+
+if(cart[index].quantity<=0){
+
+cart.splice(index,1);
+
+}
+
+renderCart();
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+renderCart();
+
+}
+
+function checkout(){
+
+if(cart.length===0){
+
+alert("السلة فارغة!");
+
+return;
+
+}
+
+const name=document.getElementById("customerName").value.trim();
+
+const phone=document.getElementById("customerPhone").value.trim();
+
+const address=document.getElementById("customerAddress").value.trim();
+
+if(!name||!phone||!address){
+
+alert("من فضلك أكمل بيانات التوصيل");
+
+return;
+
+}
+
+let message="طلب جديد من متجر البرواز\n\n";
+
+message+="الاسم: "+name+"\n";
+
+message+="الهاتف: "+phone+"\n";
+
+message+="العنوان: "+address+"\n\n";
+
+message+="المنتجات:\n";
+
+cart.forEach(item=>{
+
+message+=
+item.name+
+" | المقاس "+item.size+
+" | الكمية "+item.quantity+
+" | "+item.price*item.quantity+" L.E.\n";
+
+});
+
+let total=cart.reduce(
+(sum,item)=>sum+item.price*item.quantity,0
+);
+
+message+="\nالإجمالي: "+total+" L.E.";
+
+const whatsapp="201010660018";
+
+window.open(
+"https://wa.me/"+whatsapp+
+"?text="+encodeURIComponent(message),
+"_blank"
+);
+
+}
+
+renderProducts();
+
+renderCart();
 
 </script>
 
